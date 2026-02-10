@@ -1,0 +1,461 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at center, #854d82 0%, #000000 100%);
+    /* Luxury Purple to Black */
+    color: #e0e0e0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+.name {
+    font-family: 'Dancing Script', cursive;
+}
+
+/* --- Entry Screen (QR Scanner) --- */
+#entry-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 1s ease-out;
+}
+
+.scanner-container {
+    text-align: center;
+    cursor: pointer;
+}
+
+.scanner-box {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 20px;
+    border: 2px solid #00BFFF;
+    /* Deep Sky Blue */
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.5), inset 0 0 20px rgba(0, 191, 255, 0.2);
+    overflow: hidden;
+}
+
+.qr-code {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Laser Scan Animation */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #00ff00;
+    /* Green laser like a real scanner */
+    box-shadow: 0 0 10px #00ff00;
+    animation: scan 2s infinite linear;
+    display: none;
+    /* Hidden until click */
+}
+
+@keyframes scan {
+    0% {
+        top: 0;
+    }
+
+    50% {
+        top: 100%;
+    }
+
+    100% {
+        top: 0;
+    }
+}
+
+.instruction {
+    font-size: 1.2rem;
+    color: #00BFFF;
+    text-shadow: 0 0 5px rgba(0, 191, 255, 0.7);
+    margin-top: 15px;
+}
+
+.sub-instruction {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* --- Main Content --- */
+#main-content {
+    opacity: 0;
+    transition: opacity 2s ease-in;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background: url('assets/hero-bg.jpg?v=4') no-repeat center center/cover;
+    /* Hero Background Image */
+    /* Fallback if image missing */
+    background-color: #000;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    /* Dark overlay to make text readable */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    color: #00BFFF;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    color: #888;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Gallery Section */
+.gallery {
+    padding: 50px 20px;
+    background-color: transparent;
+    /* Let body gradient show */
+}
+
+.gallery h2 {
+    text-align: center;
+    font-size: 3rem;
+    color: #00BFFF;
+    margin-bottom: 40px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.photo-card {
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+    border-color: #00BFFF;
+}
+
+/* Video Section */
+.video-section {
+    padding: 50px 20px;
+    background-color: transparent;
+    text-align: center;
+}
+
+.video-section h2 {
+    font-size: 3rem;
+    color: #00BFFF;
+    margin-bottom: 30px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Smaller min-width for portrait look */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.video-container {
+    border: 2px solid #333;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.1);
+    background: #111;
+    cursor: pointer;
+    position: relative;
+    /* Enforce Portrait Aspect Ratio approx 9:16 for uniforms */
+    padding-bottom: 177.78%;
+    /* 16/9 aspect ratio height */
+    height: 0;
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Fill the container completely */
+}
+
+/* Rotation for specific videos (like video 1) */
+.rotate-video {
+    /* Rotation removed as per request */
+}
+
+/* Remove caption styles as they are deleted */
+
+/* Message Section */
+.message {
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    /* Let body gradient show */
+}
+
+.message-container {
+    display: flex;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    /* Glassmorphism */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    max-width: 900px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+.message-image {
+    flex: 1 1 300px;
+    /* Grow, shrink, base width */
+    min-height: 300px;
+}
+
+.message-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-text {
+    flex: 1 1 400px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.message-text h2 {
+    color: #00BFFF;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.message-text p {
+    font-family: 'Dancing Script', cursive;
+    /* Beautiful handwritten font */
+    font-size: 1.5rem;
+    /* Larger for readability */
+    line-height: 1.6;
+    color: #e0e0afff;
+    /* Slightly lighter for contrast */
+}
+
+.final-footer {
+    text-align: center;
+    padding: 60px 20px;
+    color: #fff;
+    background: transparent;
+    font-size: 1.2rem;
+    font-style: italic;
+    border-top: 1px solid #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.final-photo {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #00BFFF;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+}
+
+.final-footer h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #00BFFF;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.final-footer p {
+    line-height: 1.8;
+    color: #ccc;
+    max-width: 600px;
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    border: 2px solid #00BFFF;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(0, 191, 255, 0.5);
+    animation: zoomIn 0.3s;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: #00BFFF;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+
+.fade-in-delay {
+    opacity: 0;
+    animation: fadeIn 1.5s 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
