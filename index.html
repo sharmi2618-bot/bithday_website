@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sne! 💙</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Music (Hidden) -->
+    <audio id="bg-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Entry Screen: QR Scanner -->
+    <div id="entry-screen">
+        <div class="scanner-container" onclick="startCelebration()">
+            <div class="scanner-box">
+                <img src="assets/qr-code.png" alt="Scan to Start" class="qr-code">
+                <div class="scan-line"></div>
+            </div>
+            <p class="instruction">Scan this for ur birthday surprise.. 💙✨</p>
+            <p class="sub-instruction">(Click the QR Sne)</p>
+        </div>
+    </div>
+
+    <!-- Main Content: Hidden initially -->
+    <main id="main-content" class="hidden">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="fade-in">Happy Birthday <span class="name">Sne!</span> 💙♛✨</h1>
+                <p class="subtitle fade-in-delay">Wishing you the magical day you deserve.</p>
+
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery">
+            <h2>Memories 💫📸🦋</h2>
+            <div class="photo-grid">
+                <!-- Example: Added music to this photo -->
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)" data-music="assets/music.mp3"><img
+                        src="assets/photo1.jpg?v=3" alt="Memory 1"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+1'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo2.jpg"
+                        alt="Memory 2" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+2'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo3.jpg"
+                        alt="Memory 3" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+3'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo4.jpg"
+                        alt="Memory 4" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+4'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo5.jpg"
+                        alt="Memory 5" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+5'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo6.jpg"
+                        alt="Memory 6" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+6'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo7.jpg"
+                        alt="Memory 7" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+7'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo8.jpg"
+                        alt="Memory 8" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+8'" />
+                </div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/photo9.jpg?v=3"
+                        alt="Memory 9" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Photo+9'" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2>Our Fun Moments 😝🎥🤭</h2>
+            <div class="video-grid">
+                <div class="video-container scroll-reveal" onclick="openVideoLightbox(this)">
+                    <video class="rotate-video">
+                        <source src="assets/video1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container scroll-reveal" onclick="openVideoLightbox(this)">
+                    <video>
+                        <source src="assets/video2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container scroll-reveal" onclick="openVideoLightbox(this)">
+                    <video>
+                        <source src="assets/video3.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container scroll-reveal" onclick="openVideoLightbox(this)">
+                    <video>
+                        <source src="assets/video4.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-container scroll-reveal" onclick="openVideoLightbox(this)">
+                    <video>
+                        <source src="assets/video5.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Message Section -->
+        <section class="message">
+            <div class="message-container scroll-reveal">
+                <div class="message-image">
+                    <img src="assets/special_photo.jpg" alt="Special Memory"
+                        onerror="this.src='https://placehold.co/400x500/1a1a1a/FFF?text=Special+Photo'" />
+                </div>
+                <div class="message-text">
+                    <h2>A Special Wish 👻😍</h2>
+                    <p>
+                        Happiest Birthday dii erumaa..!!😜🥳 <br><br>
+                        Wishing you a delightful day filled with full of happiness and joy..❣️This special day be as
+                        bright as ur smile..🥰💞I'm so lucky to have you in my life 🫂🫶. Here's the another year of
+                        making beautiful <span style="white-space: nowrap;">memories together! 💙🖤</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avalum Naanum Section -->
+        <section class="gallery avalum-naanum">
+            <h2>Avalum Naanum 💙✨🖤</h2>
+            <div class="photo-grid">
+                <!-- 12 Photos in Reverse Order -->
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an12.jpg"
+                        alt="AN 12" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+12'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an11.jpg"
+                        alt="AN 11" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+11'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an10.jpg"
+                        alt="AN 10" onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+10'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an9.jpg" alt="AN 9"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+9'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an8.jpg" alt="AN 8"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+8'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an7.jpg" alt="AN 7"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+7'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an6.jpg" alt="AN 6"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+6'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an5.jpg" alt="AN 5"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+5'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an4.jpg" alt="AN 4"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+4'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an3.jpg" alt="AN 3"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+3'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an2.jpg" alt="AN 2"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+2'" /></div>
+                <div class="photo-card scroll-reveal" onclick="openLightbox(this)"><img src="assets/an1.jpg" alt="AN 1"
+                        onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=AN+1'" /></div>
+            </div>
+        </section>
+
+        <footer class="final-footer">
+            <img src="assets/final_photo.jpg" alt="Final Memory" class="final-photo"
+                onerror="this.src='https://placehold.co/300x400/1a1a1a/FFF?text=Final+Photo'">
+            <div>
+                <h2>Once again Happiest Birthday dii Thangoo..!!💖🥰 </h2>
+                <p>"No matter where life takes us, this <span style="white-space: nowrap;">Bond stays
+                        constant..🧿💯🫂"</span></p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" style="display: none;">
+        <video class="lightbox-content" id="lightbox-video" controls style="display: none;"></video>
+        <audio id="lightbox-audio"></audio>
+    </div>
+</body>
+
+</html>
